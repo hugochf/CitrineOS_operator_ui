@@ -1,0 +1,134 @@
+<!-- Firmware Update Tab -->
+<div
+  class="tab-pane fade{% if tab_param == 'firmware' %} show active{% endif %}"
+  id="firmware"
+  role="tabpanel"
+>
+  <div class="row g-3">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <i class="bi bi-cpu"></i> Firmware Update Management
+        </div>
+        <div class="card-body">
+          <!-- Firmware Update Form -->
+          <form method="post" action="/op/update-firmware" class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Station ID</label>
+              <select
+                class="form-select"
+                id="firmware-station-select"
+                name="stationId"
+                required
+              >
+                <option value="">Select Station</option>
+                {% for station in station_ids %}
+                <option value="{{ station }}">{{ station }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Firmware URL</label>
+              <input
+                class="form-control"
+                name="firmwareUrl"
+                placeholder="https://example.com/firmware.bin"
+                required
+              />
+            </div>
+
+            <div class="col-md-2">
+              <label class="form-label">Retries</label>
+              <input
+                class="form-control"
+                name="retries"
+                type="number"
+                value="3"
+                min="0"
+                max="10"
+                required
+              />
+            </div>
+
+            <div class="col-md-2">
+              <label class="form-label">Retry Interval (sec)</label>
+              <input
+                class="form-control"
+                name="retryInterval"
+                type="number"
+                value="60"
+                min="1"
+                max="3600"
+                required
+              />
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Retrieve DateTime</label>
+              <div class="input-group">
+                <input
+                  class="form-control"
+                  type="date"
+                  id="firmware-retrieve-date"
+                />
+                <input
+                  class="form-control"
+                  type="time"
+                  id="firmware-retrieve-time"
+                  step="1"
+                />
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  onclick="setFirmwareRetrieveNow()"
+                >
+                  Now
+                </button>
+              </div>
+              <input
+                type="hidden"
+                name="retrieveDateTime"
+                id="firmware-retrieve-datetime"
+              />
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Install DateTime</label>
+              <div class="input-group">
+                <input
+                  class="form-control"
+                  type="date"
+                  id="firmware-install-date"
+                />
+                <input
+                  class="form-control"
+                  type="time"
+                  id="firmware-install-time"
+                  step="1"
+                />
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  onclick="setFirmwareInstallNow()"
+                >
+                  Now
+                </button>
+              </div>
+              <input
+                type="hidden"
+                name="installDateTime"
+                id="firmware-install-datetime"
+              />
+            </div>
+
+            <div class="col-12">
+              <button type="submit" class="btn btn-info">
+                <i class="bi bi-upload"></i> Update Firmware
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

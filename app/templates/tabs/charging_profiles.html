@@ -1,0 +1,388 @@
+<!-- Charging Profiles Tab -->
+<div
+  class="tab-pane fade{% if tab_param == 'profiles' %} show active{% endif %}"
+  id="profiles"
+  role="tabpanel"
+>
+  <div class="row g-3">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">Charging Profiles Management</div>
+        <div class="card-body">
+          <!-- Row 0: Station ID, EVSE ID, ID Token, Remote Start ID -->
+          <div class="row g-3 mb-3">
+            <div class="col-md-3">
+              <label class="form-label">Station ID</label>
+              <select class="form-select" id="profile-station-select">
+                <option value="">Select Station</option>
+                {% for station in station_ids %}
+                <option value="{{ station }}">{{ station }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">EVSE ID</label>
+              <input
+                class="form-control"
+                id="profile-evse-input"
+                value="1"
+                type="number"
+              />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">ID Token</label>
+              <select class="form-select" id="profile-idtoken-select">
+                <option value="">Select ID Token</option>
+                {% for token in id_token_list %}
+                <option value="{{ token }}">{{ token }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Remote Start ID</label>
+              <input
+                class="form-control"
+                id="profile-remote-start-input"
+                value="100"
+                type="number"
+              />
+            </div>
+          </div>
+
+          <!-- Row 1: Transaction Selector -->
+          <div class="row g-3 mb-3">
+            <div class="col-md-12">
+              <label class="form-label"
+                >Transaction ID (for active transactions)</label
+              >
+              <select class="form-select" id="profile-transaction-select">
+                <option value="">Select Active Transaction</option>
+                {% for tx in transaction_list %}
+                <option value="{{ tx[0] }}">{{ tx[1] }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 2: Purpose, Rate Unit, Profile Kind, Recurrency -->
+          <div class="row g-3 mb-3">
+            <div class="col-md-3">
+              <label class="form-label">Purpose</label>
+              <select class="form-select" id="profile-purpose-select">
+                <option value="TxProfile">TxProfile</option>
+                <option value="TxDefaultProfile">TxDefaultProfile</option>
+                <option value="ChargingStationMaxProfile">
+                  ChargingStationMaxProfile
+                </option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Rate Unit</label>
+              <select class="form-select" id="profile-rate-unit-select">
+                <option value="A">A</option>
+                <option value="W">W</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Profile Kind</label>
+              <select class="form-select" id="profile-kind-select">
+                <option value="Absolute">Absolute</option>
+                <option value="Recurring">Recurring</option>
+                <option value="Relative">Relative</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Recurrency</label>
+              <select class="form-select" id="profile-recurrency-select">
+                <option value="None">None</option>
+                <option value="Daily">Daily</option>
+                <option value="Weekly">Weekly</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 3: Start and End Schedule -->
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">Start Schedule</label>
+              <div class="input-group">
+                <input
+                  class="form-control"
+                  type="date"
+                  id="profile-start-date"
+                />
+                <input
+                  class="form-control"
+                  type="number"
+                  id="profile-start-hour"
+                  min="0"
+                  max="23"
+                  value="0"
+                  placeholder="H"
+                />
+                <input
+                  class="form-control"
+                  type="number"
+                  id="profile-start-min"
+                  min="0"
+                  max="59"
+                  value="0"
+                  placeholder="M"
+                />
+                <input
+                  class="form-control"
+                  type="number"
+                  id="profile-start-sec"
+                  min="0"
+                  max="59"
+                  value="0"
+                  placeholder="S"
+                />
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  onclick="setProfileStartNow()"
+                >
+                  Now
+                </button>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">End Schedule</label>
+              <div class="input-group">
+                <input class="form-control" type="date" id="profile-end-date" />
+                <input
+                  class="form-control"
+                  type="number"
+                  id="profile-end-hour"
+                  min="0"
+                  max="23"
+                  value="0"
+                  placeholder="H"
+                />
+                <input
+                  class="form-control"
+                  type="number"
+                  id="profile-end-min"
+                  min="0"
+                  max="59"
+                  value="0"
+                  placeholder="M"
+                />
+                <input
+                  class="form-control"
+                  type="number"
+                  id="profile-end-sec"
+                  min="0"
+                  max="59"
+                  value="0"
+                  placeholder="S"
+                />
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  onclick="setProfileEndNow()"
+                >
+                  Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 4: Charging Schedule Periods -->
+          <div class="row g-3 mb-3">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-header">
+                  Charging Schedule Periods (startPeriod seconds, limit in unit)
+                </div>
+                <div class="card-body">
+                  <div class="table-responsive">
+                    <table class="table table-sm" id="profile-periods-table">
+                      <thead>
+                        <tr>
+                          <th>startPeriod</th>
+                          <th>limit</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="profile-periods-tbody">
+                        <!-- Periods will be added here dynamically -->
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="mt-2">
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary"
+                      onclick="addProfilePeriod()"
+                    >
+                      Add Row
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-warning btn-sm"
+                      onclick="removeProfilePeriod()"
+                    >
+                      Remove Selected
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-info btn-sm"
+                      onclick="saveProfileSchedule()"
+                    >
+                      Save Schedule
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-info btn-sm"
+                      onclick="loadProfileSchedule()"
+                    >
+                      Load Schedule
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-info btn-sm"
+                      onclick="getProfileFromCharger()"
+                    >
+                      Get from Charger
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 5: Action Buttons -->
+          <div class="row g-3">
+            <div class="col-12 text-end">
+              <button
+                type="button"
+                class="btn btn-primary"
+                onclick="setProfile()"
+              >
+                Set Profile
+              </button>
+              <button
+                type="button"
+                class="btn btn-warning"
+                onclick="clearProfile()"
+              >
+                Clear Profile
+              </button>
+              <button
+                type="button"
+                class="btn btn-success"
+                onclick="startTransactionWithProfile()"
+              >
+                Start Transaction with Profile
+              </button>
+            </div>
+          </div>
+
+          <!-- Hidden forms for form submission -->
+          <form
+            method="post"
+            action="/op/set-charging-profile"
+            id="set-profile-form"
+            style="display: none"
+          >
+            <input type="hidden" name="stationId" id="set-profile-station" />
+            <input type="hidden" name="evseId" id="set-profile-evse" />
+            <input
+              type="hidden"
+              name="transactionId"
+              id="set-profile-transaction"
+            />
+            <input type="hidden" name="purpose" id="set-profile-purpose" />
+            <input type="hidden" name="rateUnit" id="set-profile-rate-unit" />
+            <input type="hidden" name="profileKind" id="set-profile-kind" />
+            <input
+              type="hidden"
+              name="recurrency"
+              id="set-profile-recurrency"
+            />
+            <input type="hidden" name="startSchedule" id="set-profile-start" />
+            <input type="hidden" name="endSchedule" id="set-profile-end" />
+            <input type="hidden" name="periods" id="set-profile-periods" />
+          </form>
+
+          <form
+            method="post"
+            action="/op/clear-charging-profile"
+            id="clear-profile-form"
+            style="display: none"
+          >
+            <input type="hidden" name="stationId" id="clear-profile-station" />
+            <input type="hidden" name="evseId" id="clear-profile-evse" />
+            <input
+              type="hidden"
+              name="transactionId"
+              id="clear-profile-transaction"
+            />
+            <input type="hidden" name="purpose" id="clear-profile-purpose" />
+          </form>
+
+          <form
+            method="post"
+            action="/op/start-transaction-with-profile"
+            id="start-with-profile-form"
+            style="display: none"
+          >
+            <input
+              type="hidden"
+              name="stationId"
+              id="start-with-profile-station"
+            />
+            <input type="hidden" name="evseId" id="start-with-profile-evse" />
+            <input
+              type="hidden"
+              name="idToken"
+              id="start-with-profile-idtoken"
+            />
+            <input
+              type="hidden"
+              name="remoteStartId"
+              id="start-with-profile-remote-start"
+            />
+            <input
+              type="hidden"
+              name="purpose"
+              id="start-with-profile-purpose"
+            />
+            <input
+              type="hidden"
+              name="rateUnit"
+              id="start-with-profile-rate-unit"
+            />
+            <input
+              type="hidden"
+              name="profileKind"
+              id="start-with-profile-kind"
+            />
+            <input
+              type="hidden"
+              name="recurrency"
+              id="start-with-profile-recurrency"
+            />
+            <input
+              type="hidden"
+              name="startSchedule"
+              id="start-with-profile-start"
+            />
+            <input
+              type="hidden"
+              name="endSchedule"
+              id="start-with-profile-end"
+            />
+            <input
+              type="hidden"
+              name="periods"
+              id="start-with-profile-periods"
+            />
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,144 @@
+<!-- Advanced Operations Tab -->
+<div
+  class="tab-pane fade{% if tab_param == 'advanced' %} show active{% endif %}"
+  id="advanced"
+  role="tabpanel"
+>
+  <div class="row g-3">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">Advanced OCPP Operations</div>
+        <div class="card-body">
+          <!-- Shared Station and EVSE Selection -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label class="form-label">Station ID</label>
+              <select class="form-select" id="advanced-station-select">
+                <option value="">Select Station</option>
+                {% for station in station_ids %}
+                <option value="{{ station }}">{{ station }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">EVSE ID</label>
+              <input
+                class="form-control"
+                id="advanced-evse-input"
+                value="1"
+                type="number"
+              />
+            </div>
+          </div>
+
+          <!-- Individual Function Cards -->
+          <div class="row g-3">
+            <div class="col-md-6">
+              <form method="post" action="/op/reset-charger" class="card">
+                <div class="card-header">Reset Charger</div>
+                <div class="card-body">
+                  <input type="hidden" name="stationId" id="reset-station" />
+                  <input type="hidden" name="evseId" id="reset-evse" />
+                  <div class="mb-3">
+                    <label class="form-label">Reset Type</label>
+                    <select class="form-select" name="resetType">
+                      <option value="Immediate">Immediate</option>
+                      <option value="OnIdle">OnIdle</option>
+                    </select>
+                  </div>
+                  <button
+                    class="btn btn-danger"
+                    onclick="return setFormValues('reset') && this.form.submit()"
+                  >
+                    Reset Charger
+                  </button>
+                </div>
+              </form>
+            </div>
+            <div class="col-md-6">
+              <form method="post" action="/op/unlock-connector" class="card">
+                <div class="card-header">Unlock Connector</div>
+                <div class="card-body">
+                  <input type="hidden" name="stationId" id="unlock-station" />
+                  <input type="hidden" name="evseId" id="unlock-evse" />
+                  <div class="mb-3">
+                    <label class="form-label">Connector ID</label>
+                    <input
+                      class="form-control"
+                      name="connectorId"
+                      value="0"
+                      type="number"
+                    />
+                  </div>
+                  <button
+                    class="btn btn-warning"
+                    onclick="return setFormValues('unlock') && this.form.submit()"
+                  >
+                    Unlock Connector
+                  </button>
+                </div>
+              </form>
+            </div>
+            <div class="col-md-6">
+              <form method="post" action="/op/trigger-message" class="card">
+                <div class="card-header">Trigger Message</div>
+                <div class="card-body">
+                  <input type="hidden" name="stationId" id="trigger-station" />
+                  <input type="hidden" name="evseId" id="trigger-evse" />
+                  <div class="mb-3">
+                    <label class="form-label">Message Type</label>
+                    <select class="form-select" name="requestedMessage">
+                      <option value="StatusNotification">
+                        StatusNotification
+                      </option>
+                      <option value="MeterValues">MeterValues</option>
+                      <option value="TransactionEvent">TransactionEvent</option>
+                      <option value="BootNotification">BootNotification</option>
+                      <option value="Heartbeat">Heartbeat</option>
+                      <option value="Authorize">Authorize</option>
+                      <option value="StartTransaction">StartTransaction</option>
+                      <option value="StopTransaction">StopTransaction</option>
+                      <option value="DataTransfer">DataTransfer</option>
+                    </select>
+                  </div>
+                  <button
+                    class="btn btn-info"
+                    onclick="return setFormValues('trigger') && this.form.submit()"
+                  >
+                    Trigger Message
+                  </button>
+                </div>
+              </form>
+            </div>
+            <div class="col-md-6">
+              <form method="post" action="/op/change-availability" class="card">
+                <div class="card-header">Change Availability</div>
+                <div class="card-body">
+                  <input
+                    type="hidden"
+                    name="stationId"
+                    id="availability-station"
+                  />
+                  <input type="hidden" name="evseId" id="availability-evse" />
+                  <div class="mb-3">
+                    <label class="form-label">Operational Status</label>
+                    <select class="form-select" name="operationalStatus">
+                      <option value="Operative">Operative</option>
+                      <option value="Inoperative">Inoperative</option>
+                    </select>
+                  </div>
+                  <button
+                    class="btn btn-secondary"
+                    onclick="return setFormValues('availability') && this.form.submit()"
+                  >
+                    Set Availability
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

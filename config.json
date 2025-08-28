@@ -1,0 +1,19 @@
+{
+    "database": {
+        "host": "iilocpp.ddns-ip.net",
+        "port": 5432,
+        "dbname": "citrine",
+        "user": "citrine",
+        "password": "citrine"
+    },
+    "core": {
+        "base_url": "http://iilocpp.ddns-ip.net:8080",
+        "tenant_id": "1"
+    },
+    "auth": {
+        "username": "asuka",
+        "password": "asuka123",
+        "jwt_secret": "your-super-secret-jwt-key-change-this-in-production",
+        "jwt_timeout_hours": 24
+    }
+}

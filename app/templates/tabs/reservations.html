@@ -1,0 +1,170 @@
+<!-- Reservations Tab -->
+<div
+  class="tab-pane fade{% if tab_param == 'reservations' %} show active{% endif %}"
+  id="reservations"
+  role="tabpanel"
+>
+  <div class="row g-3">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">Create Reservation</div>
+        <div class="card-body">
+          <form method="post" action="/op/create-reservation" class="row g-3">
+            <div class="col-md-2">
+              <label class="form-label">Station ID</label>
+              <select class="form-select" name="stationId" required>
+                <option value="">Select Station</option>
+                {% for station in station_ids %}
+                <option value="{{ station }}">{{ station }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">EVSE ID</label>
+              <input
+                class="form-control"
+                name="evseId"
+                value="1"
+                type="number"
+                required
+              />
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">ID Token</label>
+              <select class="form-select" name="idToken" required>
+                <option value="">Select ID Token</option>
+                {% for token in id_token_list %}
+                <option value="{{ token }}">{{ token }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label">Expiry DateTime</label>
+              <div class="input-group">
+                <input
+                  class="form-control"
+                  type="date"
+                  id="reservation-date"
+                  required
+                />
+                <input
+                  class="form-control"
+                  type="number"
+                  id="reservation-hour"
+                  min="0"
+                  max="23"
+                  value="12"
+                  placeholder="H"
+                />
+                <input
+                  class="form-control"
+                  type="number"
+                  id="reservation-min"
+                  min="0"
+                  max="59"
+                  value="0"
+                  placeholder="M"
+                />
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  onclick="setReservationExpiry()"
+                >
+                  Now + 1h
+                </button>
+              </div>
+            </div>
+            <div class="col-12">
+              <button
+                type="submit"
+                class="btn btn-success"
+                onclick="return setReservationDatetime()"
+              >
+                Create Reservation
+              </button>
+            </div>
+            <input
+              type="hidden"
+              name="expiryDatetime"
+              id="reservation-expiry-hidden"
+            />
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">Reservation History</div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-sm table-striped">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Station</th>
+                  <th>EVSE</th>
+                  <th>ID Token</th>
+                  <th>Expiry</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for r in reservation_rows %}
+                <tr>
+                  <td>{{ r.get('databaseId', '') }}</td>
+                  <td>{{ r.get('stationId', '') }}</td>
+                  <td>{{ r.get('evseId', '') }}</td>
+                  <td>{{ r.get('idToken', '') }}</td>
+                  <td>
+                    <span
+                      class="utc-time"
+                      data-utc="{{ r.get('expiryDateTime', '').isoformat() if r.get('expiryDateTime') else '' }}"
+                    >
+                      {{ r.get('expiryDateTime', '').strftime('%Y-%m-%d
+                      %H:%M:%S') if r.get('expiryDateTime') else 'N/A' }}
+                    </span>
+                  </td>
+                  <td>{{ r.get('reserveStatus', '') }}</td>
+                  <td>
+                    <span
+                      class="utc-time"
+                      data-utc="{{ r.get('createdAt', '').isoformat() if r.get('createdAt') else '' }}"
+                    >
+                      {{ r.get('createdAt', '').strftime('%Y-%m-%d %H:%M:%S') if
+                      r.get('createdAt') else 'N/A' }}
+                    </span>
+                  </td>
+                  <td>
+                    <form
+                      method="post"
+                      action="/op/cancel-reservation"
+                      style="display: inline"
+                    >
+                      <input
+                        type="hidden"
+                        name="stationId"
+                        value="{{ r.get('stationId', '') }}"
+                      />
+                      <input
+                        type="hidden"
+                        name="reservationId"
+                        value="{{ r.get('databaseId', '') }}"
+                      />
+                      <button type="submit" class="btn btn-danger btn-sm">
+                        Cancel
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

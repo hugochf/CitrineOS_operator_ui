@@ -1,0 +1,91 @@
+<!-- Remote Operations Tab -->
+<div
+  class="tab-pane fade{% if tab_param == 'remote' %} show active{% endif %}"
+  id="remote"
+  role="tabpanel"
+>
+  <div class="row g-3">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">Remote Operations</div>
+        <div class="card-body">
+          <form method="post" action="/op/remote-start" class="row gy-2">
+            <div class="col-3">
+              <label class="form-label">Charge Box ID</label>
+              <select
+                class="form-select"
+                name="chargeBoxId"
+                id="remote-chargebox-select"
+                onchange="updateChargerStatus()"
+                required
+              >
+                <option value="">Select Station</option>
+                {% for station in station_ids %}
+                <option value="{{ station }}">{{ station }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-3">
+              <label class="form-label">Status</label>
+              <input
+                class="form-control"
+                id="remote-charger-status"
+                value="Unknown"
+                readonly
+              />
+            </div>
+            <div class="col-2">
+              <label class="form-label">Id Tag</label>
+              <select class="form-select" name="idTag" required>
+                <option value="">Select ID Token</option>
+                {% for token in id_token_list %}
+                <option value="{{ token }}">{{ token }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-2">
+              <label class="form-label">EVSE ID</label>
+              <input
+                class="form-control"
+                name="evseId"
+                value="1"
+                type="number"
+                required
+              />
+            </div>
+            <div class="col-2">
+              <label class="form-label">Remote Start ID</label>
+              <input
+                class="form-control"
+                name="remoteStartId"
+                value="100"
+                type="number"
+                required
+              />
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary">
+                Remote Start
+              </button>
+            </div>
+          </form>
+          <hr />
+          <form method="post" action="/op/remote-stop" class="row gy-2">
+            <div class="col-6">
+              <label class="form-label">Transaction ID</label>
+              <select class="form-select" name="transactionId" required>
+                <option value="">Select Active Transaction</option>
+                {% for tx in transaction_list %}
+                <option value="{{ tx[0] }}">{{ tx[1] }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-warning">Remote Stop</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

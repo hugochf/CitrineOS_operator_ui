@@ -1,0 +1,97 @@
+<!-- ID Tokens Tab -->
+<div
+  class="tab-pane fade{% if tab_param == 'tokens' %} show active{% endif %}"
+  id="tokens"
+  role="tabpanel"
+>
+  <div class="row g-3">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">ID Tokens Management</div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <form method="post" action="/op/create-token" class="card">
+                <div class="card-header">Create New ID Token</div>
+                <div class="card-body">
+                  <div class="row gy-2">
+                    <div class="col-md-6">
+                      <label class="form-label">ID Token</label>
+                      <input class="form-control" name="idToken" required />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">Type</label>
+                      <input
+                        class="form-control"
+                        name="type"
+                        value="ISO14443"
+                        required
+                      />
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label"> </label>
+                      <button class="btn btn-success w-100">Create</button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+          <hr />
+          <h5>Current ID Tokens</h5>
+          <div class="table-responsive">
+            <table class="table table-sm table-striped">
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for r in auth_rows %}
+                <tr>
+                  <td>{{ r.token }}</td>
+                  <td>{{ r.tokentype or 'N/A' }}</td>
+                  <td>{{ r.status }}</td>
+                  <td>
+                    <span
+                      class="utc-time"
+                      data-utc="{{ r.created_utc.isoformat() if r.created_utc else '' }}"
+                    >
+                      {{ r.created_utc.strftime('%Y-%m-%d %H:%M:%S') if
+                      r.created_utc else 'N/A' }}
+                    </span>
+                  </td>
+                  <td>
+                    <form
+                      method="post"
+                      action="/op/delete-token"
+                      style="display: inline"
+                    >
+                      <input
+                        type="hidden"
+                        name="idToken"
+                        value="{{ r.token }}"
+                      />
+                      <button
+                        type="submit"
+                        class="btn btn-danger btn-sm"
+                        onclick="return confirm('Are you sure you want to delete token {{ r.token }}?')"
+                      >
+                        <i class="bi bi-trash"></i> Delete
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

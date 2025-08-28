@@ -1,0 +1,56 @@
+<!-- Transactions Tab -->
+<div
+  class="tab-pane fade{% if tab_param == 'transactions' %} show active{% endif %}"
+  id="transactions"
+  role="tabpanel"
+>
+  <div class="row g-3">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">All Transactions</div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-sm table-hover">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Station</th>
+                  <th>ID Token ID</th>
+                  <th>Start (Local Time)</th>
+                  <th>Status</th>
+                  <th>Active</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for r in tx_rows %}
+                <tr>
+                  <td>{{ r.id }}</td>
+                  <td>{{ r.stationid }}</td>
+                  <td>{{ r.idtokenid }}</td>
+                  <td>
+                    <span
+                      class="utc-time"
+                      data-utc="{{ r.start_utc.isoformat() if r.start_utc else '' }}"
+                    >
+                      {{ r.start_utc.strftime('%Y-%m-%d %H:%M:%S') if
+                      r.start_utc else 'N/A' }}
+                    </span>
+                  </td>
+                  <td>{{ r.status }}</td>
+                  <td>
+                    <span
+                      class="badge {% if r.is_active %}bg-success{% else %}bg-secondary{% endif %}"
+                    >
+                      {{ 'Active' if r.is_active else 'Inactive' }}
+                    </span>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

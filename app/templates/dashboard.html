@@ -1,0 +1,163 @@
+{% extends "base.html" %} {% block content %}
+<!-- Success/Error Messages -->
+{% if success_msg %}
+<div class="alert alert-success alert-dismissible fade show" role="alert">
+  {{ success_msg }}
+  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{% endif %} {% if error_msg %}
+<div class="alert alert-danger alert-dismissible fade show" role="alert">
+  {{ error_msg }}
+  <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{% endif %}
+
+<!-- Navigation Tabs -->
+<ul class="nav nav-tabs" id="mainTabs" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link{% if tab_param == 'remote' %} active{% endif %}"
+      id="remote-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#remote"
+      type="button"
+      role="tab"
+    >
+      <i class="bi bi-play-circle"></i> Remote Ops
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link{% if tab_param == 'stations' %} active{% endif %}"
+      id="stations-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#stations"
+      type="button"
+      role="tab"
+    >
+      <i class="bi bi-ev-station"></i> Stations
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link{% if tab_param == 'tokens' %} active{% endif %}"
+      id="tokens-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#tokens"
+      type="button"
+      role="tab"
+    >
+      <i class="bi bi-key"></i> ID Tokens
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link{% if tab_param == 'transactions' %} active{% endif %}"
+      id="transactions-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#transactions"
+      type="button"
+      role="tab"
+    >
+      <i class="bi bi-credit-card"></i> Transactions
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link{% if tab_param == 'reservations' %} active{% endif %}"
+      id="reservations-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#reservations"
+      type="button"
+      role="tab"
+    >
+      <i class="bi bi-calendar-check"></i> Reservations
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link{% if tab_param == 'meter' %} active{% endif %}"
+      id="meter-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#meter"
+      type="button"
+      role="tab"
+    >
+      <i class="bi bi-speedometer2"></i> Meter Values
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link{% if tab_param == 'profiles' %} active{% endif %}"
+      id="profiles-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#profiles"
+      type="button"
+      role="tab"
+    >
+      <i class="bi bi-graph-up"></i> Profiles
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link{% if tab_param == 'schedule' %} active{% endif %}"
+      id="schedule-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#schedule"
+      type="button"
+      role="tab"
+    >
+      <i class="bi bi-calendar3"></i> Schedule
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link{% if tab_param == 'advanced' %} active{% endif %}"
+      id="advanced-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#advanced"
+      type="button"
+      role="tab"
+    >
+      <i class="bi bi-tools"></i> Advanced
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link{% if tab_param == 'firmware' %} active{% endif %}"
+      id="firmware-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#firmware"
+      type="button"
+      role="tab"
+    >
+      <i class="bi bi-cpu"></i> Firmware
+    </button>
+  </li>
+</ul>
+
+<!-- Tab Content -->
+<div class="tab-content" id="mainTabsContent">
+  {% include 'tabs/remote_operations.html' %} {% include 'tabs/stations.html' %}
+  {% include 'tabs/id_tokens.html' %} {% include 'tabs/transactions.html' %} {%
+  include 'tabs/reservations.html' %} {% include 'tabs/meter_values.html' %} {%
+  include 'tabs/charging_profiles.html' %} {% include
+  'tabs/composite_schedule.html' %} {% include 'tabs/advanced_operations.html'
+  %} {% include 'tabs/firmware_update.html' %}
+</div>
+{% endblock %} {% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script>
+  // Auto-dismiss alert messages after 5 seconds
+  document.addEventListener("DOMContentLoaded", function () {
+    const alerts = document.querySelectorAll(".alert");
+    alerts.forEach(function (alert) {
+      setTimeout(function () {
+        // Use Bootstrap's alert dismiss method
+        const bsAlert = new bootstrap.Alert(alert);
+        bsAlert.close();
+      }, 5000); // 5 seconds
+    });
+  });
+</script>
+{% endblock %}
